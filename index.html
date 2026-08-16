@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerencia, tiempo y calidad en servicios de salud</title>
+<meta name="description" content="Habilidades gerenciales, gestión del tiempo, técnicas de control con indicadores y gestión por procesos en instituciones prestadoras de servicios de salud.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#13233d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+
+<style>
+  :root{
+    --surface-0:#ffffff;
+    --surface-1:#fcfcfb;
+    --surface-2:#f2f5f8;
+    --surface-3:#e6ebf1;
+    --ink-900:#13233d;
+    --ink-700:#2c3e5c;
+    --ink-500:#5b6b83;
+    --ink-400:#8593a8;
+    --line:#dbe2ea;
+    --acento:#2a78d6;
+    --acento-suave:#e8f1fc;
+    --serie-1:#2a78d6;
+    --serie-2:#1baf7a;
+    --serie-3:#eb6834;
+    --ok:#1baf7a;
+    --alerta:#eda100;
+    --radio:14px;
+    --sombra:0 4px 18px rgba(19,35,61,.07);
+    --sombra-alta:0 14px 38px rgba(19,35,61,.13);
+    --mono:'SFMono-Regular',ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      --surface-0:#12151a;
+      --surface-1:#1a1a19;
+      --surface-2:#1e242e;
+      --surface-3:#28313d;
+      --ink-900:#ffffff;
+      --ink-700:#dfe5ee;
+      --ink-500:#a8b4c6;
+      --ink-400:#7f8b9c;
+      --line:#2e3846;
+      --acento:#3987e5;
+      --acento-suave:#1c2b40;
+      --serie-1:#3987e5;
+      --serie-2:#199e70;
+      --serie-3:#d95926;
+      --ok:#199e70;
+      --alerta:#c98500;
+      --sombra:0 4px 18px rgba(0,0,0,.4);
+      --sombra-alta:0 14px 38px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --surface-0:#12151a; --surface-1:#1a1a19; --surface-2:#1e242e; --surface-3:#28313d;
+    --ink-900:#ffffff; --ink-700:#dfe5ee; --ink-500:#a8b4c6; --ink-400:#7f8b9c;
+    --line:#2e3846; --acento:#3987e5; --acento-suave:#1c2b40;
+    --serie-1:#3987e5; --serie-2:#199e70; --serie-3:#d95926;
+    --ok:#199e70; --alerta:#c98500;
+    --sombra:0 4px 18px rgba(0,0,0,.4); --sombra-alta:0 14px 38px rgba(0,0,0,.55);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--surface-0);color:var(--ink-700);line-height:1.68;
+    -webkit-font-smoothing:antialiased;font-size:16.5px;
+  }
+  h1,h2,h3,h4{color:var(--ink-900);line-height:1.22;font-weight:730;letter-spacing:-.02em}
+  a{color:var(--acento);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul,ol{padding-left:1.15rem}
+  li{margin-bottom:.45rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .estrecho{max-width:820px}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--surface-0) 90%,transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:16px}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;color:var(--ink-900);letter-spacing:-.03em}
+  .marca-ico{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--ink-900),var(--acento));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .nav-links{display:flex;gap:22px;font-size:14px;font-weight:550;color:var(--ink-500);list-style:none;padding:0;margin:0}
+  .nav-links li{margin:0}
+  .nav-links a{color:inherit}
+  .nav-links a:hover{color:var(--acento);text-decoration:none}
+  .btn-tema{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink-500);font:inherit;font-size:13px;display:flex;align-items:center;gap:6px}
+  .btn-tema:hover{border-color:var(--acento);color:var(--acento)}
+  .menu-btn{display:none;background:none;border:none;color:var(--ink-900);cursor:pointer;padding:4px}
+  .barra-progreso{position:absolute;bottom:-1px;left:0;height:2px;background:var(--acento);width:0}
+
+  .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+  /* Hero */
+  .hero{padding:72px 0 56px;background:
+    radial-gradient(circle at 90% 10%,color-mix(in srgb,var(--acento) 12%,transparent),transparent 45%),
+    var(--surface-2);
+    border-bottom:1px solid var(--line)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--acento-suave);color:var(--acento);
+    font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(31px,4.2vw,48px);margin-bottom:16px;max-width:19ch}
+  .hero p.lead{font-size:18.5px;color:var(--ink-500);max-width:62ch}
+  .meta-hero{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:13.5px;color:var(--ink-500)}
+  .meta-hero span{display:flex;align-items:center;gap:7px}
+  .meta-hero .ico{width:16px;height:16px;stroke:var(--acento)}
+
+  /* Índice */
+  .indice{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radio);padding:26px 28px;margin:-34px auto 0;max-width:1032px;box-shadow:var(--sombra);position:relative;z-index:2}
+  .indice h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-400);margin-bottom:16px}
+  .indice ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;counter-reset:idx}
+  .indice li{margin:0;counter-increment:idx}
+  .indice a{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink-700);font-weight:550;line-height:1.4}
+  .indice a::before{content:counter(idx);flex-shrink:0;width:22px;height:22px;border-radius:6px;background:var(--acento-suave);color:var(--acento);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .indice a:hover{color:var(--acento);text-decoration:none}
+
+  /* Secciones */
+  section.bloque{padding:76px 0 12px;scroll-margin-top:76px}
+  .cab-seccion{display:flex;gap:16px;align-items:flex-start;margin-bottom:12px;padding-bottom:18px;border-bottom:2px solid var(--line)}
+  .num-seccion{flex-shrink:0;width:42px;height:42px;border-radius:11px;background:var(--ink-900);color:var(--surface-0);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+  .cab-seccion h2{font-size:clamp(23px,2.7vw,31px)}
+  .cab-seccion .sub{color:var(--ink-500);font-size:15px;margin-top:5px}
+  section.bloque > .wrap > p{margin-bottom:1.05rem;max-width:74ch}
+  h3{font-size:19.5px;margin:36px 0 12px}
+  h4{font-size:16px;margin:22px 0 8px}
+
+  .cita-fuente{font-size:13px;color:var(--ink-400);font-style:italic}
+
+  /* Bloque de cita */
+  blockquote{
+    border-left:3px solid var(--acento);background:var(--surface-2);
+    padding:18px 22px;border-radius:0 10px 10px 0;margin:22px 0;color:var(--ink-700);
+  }
+  blockquote p{margin-bottom:8px;font-size:16px}
+  blockquote cite{font-style:normal;font-size:13px;color:var(--ink-400)}
+
+  /* Tarjetas */
+  .rejilla{display:grid;gap:18px;margin:24px 0}
+  .r2{grid-template-columns:repeat(2,1fr)}
+  .r3{grid-template-columns:repeat(3,1fr)}
+  .r4{grid-template-columns:repeat(4,1fr)}
+  .tarjeta{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radio);padding:22px 20px}
+  .tarjeta h4{margin:0 0 7px;font-size:16px}
+  .tarjeta p{font-size:14.5px;color:var(--ink-500);margin:0}
+  .tarjeta .ico-caja{width:38px;height:38px;border-radius:10px;background:var(--acento-suave);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .tarjeta .ico-caja .ico{stroke:var(--acento)}
+  .tarjeta .etiqueta-num{font-size:11.5px;font-weight:800;color:var(--acento);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+
+  /* Stat tiles */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:26px 0}
+  .stat{background:var(--surface-1);border:1px solid var(--line);border-left:3px solid var(--acento);border-radius:0 var(--radio) var(--radio) 0;padding:20px}
+  .stat .cifra{font-size:33px;font-weight:800;color:var(--ink-900);letter-spacing:-.03em;line-height:1.05;display:block}
+  .stat .cifra small{font-size:17px;font-weight:700}
+  .stat .desc{font-size:13.5px;color:var(--ink-500);margin-top:6px;display:block;line-height:1.45}
+  .stat .fuente{font-size:11.5px;color:var(--ink-400);margin-top:8px;display:block}
+
+  /* Tablas */
+  .tabla-env{overflow-x:auto;margin:24px 0;border:1px solid var(--line);border-radius:var(--radio);background:var(--surface-1)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+  caption{text-align:left;padding:16px 18px 0;font-size:13px;color:var(--ink-400);font-weight:600}
+  caption b{color:var(--ink-700);display:block;font-size:15px;margin-bottom:2px;font-weight:700}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--surface-2);color:var(--ink-900);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--line)}
+  tbody tr:last-child td{border-bottom:none}
+  td strong{color:var(--ink-900)}
+  .celda-dim{display:flex;align-items:center;gap:9px;font-weight:650;color:var(--ink-900)}
+  .punto{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+  /* Figura */
+  figure{margin:28px 0;background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radio);padding:22px;overflow:hidden}
+  figcaption{font-size:13px;color:var(--ink-400);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  figcaption b{color:var(--ink-700);font-weight:700}
+  svg.esquema{width:100%;height:auto;display:block;overflow:visible}
+  .txt-svg{font-family:inherit;font-size:12.5px;fill:var(--ink-700)}
+  .txt-svg-b{font-family:inherit;font-size:13px;font-weight:700;fill:var(--ink-900)}
+  .txt-svg-s{font-family:inherit;font-size:11px;fill:var(--ink-400)}
+  .txt-blanco{fill:#fff}
+
+  /* Gráfico */
+  .gr-fila{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .gr-etq{width:190px;flex-shrink:0;font-size:14px;color:var(--ink-700);text-align:right;font-weight:550}
+  .gr-pista{flex:1;height:34px;background:var(--surface-2);border-radius:5px;position:relative;overflow:visible}
+  .gr-barra{height:100%;border-radius:0 5px 5px 0;background:var(--serie-1);position:relative;transition:filter .15s;cursor:default;width:0;transition:width .9s cubic-bezier(.22,.7,.3,1),filter .15s}
+  .gr-barra:hover{filter:brightness(1.12)}
+  .gr-val{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:var(--ink-900);white-space:nowrap}
+  .gr-barra.val-dentro .gr-val{left:auto;right:12px;color:#fff}
+  .gr-eje{display:flex;gap:14px;margin-top:6px;padding-left:204px;font-size:11.5px;color:var(--ink-400)}
+  .gr-eje span{flex:1;border-top:1px solid var(--line);padding-top:5px}
+  .tip{position:fixed;pointer-events:none;background:var(--ink-900);color:var(--surface-0);padding:8px 11px;border-radius:7px;font-size:12.5px;opacity:0;transition:opacity .12s;z-index:200;max-width:230px;line-height:1.45;box-shadow:var(--sombra-alta)}
+  .btn-tabla{background:none;border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:12.5px;color:var(--ink-500);cursor:pointer;margin-top:6px}
+  .btn-tabla:hover{border-color:var(--acento);color:var(--acento)}
+  .tabla-alt{display:none;margin-top:16px}
+  .tabla-alt.visible{display:block}
+
+  /* Lista de checks */
+  .lista-check{list-style:none;padding:0;display:grid;gap:11px;margin:18px 0}
+  .lista-check li{display:flex;gap:11px;align-items:flex-start;font-size:15px;margin:0}
+  .lista-check .mk{width:21px;height:21px;border-radius:6px;background:var(--acento-suave);color:var(--acento);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+  .lista-check .mk .ico{width:13px;height:13px;stroke-width:2.6}
+
+  /* Callout */
+  .aviso{display:flex;gap:14px;background:var(--acento-suave);border-radius:var(--radio);padding:18px 20px;margin:26px 0;align-items:flex-start}
+  .aviso .ico{stroke:var(--acento);margin-top:2px}
+  .aviso p{margin:0;font-size:14.5px;color:var(--ink-700)}
+  .aviso strong{color:var(--ink-900)}
+
+  /* Referencias */
+  .refs{background:var(--surface-2);border-top:1px solid var(--line);padding:66px 0 40px;margin-top:70px}
+  .ref-lista{list-style:none;padding:0;margin-top:22px}
+  .ref-lista li{
+    padding-left:2.6em;text-indent:-2.6em;margin-bottom:18px;font-size:15px;line-height:1.62;color:var(--ink-700);
+  }
+  .ref-lista i{font-style:italic}
+  .nota-ref{font-size:13.5px;color:var(--ink-500);background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:26px}
+  .nota-ref strong{color:var(--ink-900)}
+
+  footer{background:var(--ink-900);color:rgba(255,255,255,.66);padding:34px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .r4{grid-template-columns:repeat(2,1fr)}
+    .r3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .nav-links.abierto{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--surface-0);padding:18px 24px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--sombra)}
+    .r2,.r3,.r4{grid-template-columns:1fr}
+    .indice{margin-top:-20px}
+    .gr-etq{width:110px;font-size:12.5px}
+    .gr-eje{padding-left:124px}
+    section.bloque{padding:52px 0 8px}
+    .hero{padding:52px 0 46px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="marca">
+      <span class="marca-ico"><svg class="ico" viewBox="0 0 24 24" style="stroke:#fff;width:17px;height:17px"><path d="M3 3v18h18"/><path d="M7 15l3.5-4 3 2.5L20 7"/></svg></span>
+      Gerencia y calidad en salud
+    </a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#s1">Habilidades</a></li>
+      <li><a href="#s2">Tiempo</a></li>
+      <li><a href="#s3">Estrategias</a></li>
+      <li><a href="#s4">Indicadores</a></li>
+      <li><a href="#s5">Procesos</a></li>
+      <li><a href="#refs">Referencias</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn-tema" id="btnTema" aria-label="Cambiar tema">
+        <svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="lblTema">Tema</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menú">
+        <svg class="ico" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+    <div class="barra-progreso" id="progreso"></div>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <span class="kicker">Gestión de la calidad en servicios de salud</span>
+    <h1>Gerencia, tiempo y control de la calidad en instituciones de salud</h1>
+    <p class="lead">Cinco ejes que conectan las habilidades directivas con la medición rigurosa de la calidad: de la planeación y el uso del tiempo como recurso corporativo, hasta los indicadores y la gestión por procesos en sistemas integrados de salud.</p>
+    <div class="meta-hero">
+      <span><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 3 fuentes consultadas</span>
+      <span><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l3.5-4 3 2.5L20 7"/></svg> Tablas, esquemas y gráficos</span>
+      <span><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg> Referencias en APA 7.ª ed.</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="indice" aria-label="Índice de contenidos">
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#s1">Habilidades gerenciales: planeación, organización, dirección y control</a></li>
+      <li><a href="#s2">Gestión del tiempo como recurso corporativo</a></li>
+      <li><a href="#s3">Estrategias frente a limitaciones personales y contextuales</a></li>
+      <li><a href="#s4">Técnicas de control en salud y uso de indicadores</a></li>
+      <li><a href="#s5">Gestión por procesos en sistemas integrados de salud</a></li>
+    </ol>
+  </nav>
+</div>
+
+<!-- ================= SECCIÓN 1 ================= -->
+<section class="bloque" id="s1">
+  <div class="wrap">
+    <div class="cab-seccion">
+      <div class="num-seccion">1</div>
+      <div>
+        <h2>Habilidades gerenciales: planeación, organización, dirección y control</h2>
+        <p class="sub">El estilo de gestión como variable que determina la productividad institucional</p>
+      </div>
+    </div>
+
+    <p>Las cuatro funciones clásicas del proceso administrativo —planear, organizar, dirigir y controlar— no operan en el vacío: se ejercen a través de un <strong>estilo gerencial</strong> concreto que condiciona sus resultados. Hernández Palma et al. (2020) sostienen que «los estilos gerenciales están aunados a la productividad empresarial en la medida que estos afecten positiva o negativamente a sus colaboradores», por lo que concluyen que las instituciones prestadoras de servicios de salud (IPS) deben «estructurar estrategias pertinentes que les permitan […] hacer frente a los retos del mercado, a partir de una gestión integral».</p>
+
+    <p>En el ámbito específico de la calidad asistencial, Saturno-Hernández (2015) organiza la función directiva en tres grupos de actividades complementarias —<strong>diseño o planificación de la calidad, monitorización y ciclos de mejora</strong>— y señala su equivalencia con la trilogía de Juran: planificar, controlar y mejorar la calidad (p. 31).</p>
+
+    <div class="rejilla r4">
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9M3 20h4M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg></div>
+        <span class="etiqueta-num">Función 1</span>
+        <h4>Planeación</h4>
+        <p>Diseñar la calidad equivale a prevenir el problema: «facilitar que las cosas tengan que hacerse siempre bien, de manera que el resultado sea el que precisamente hemos fijado como esperado».</p>
+        <p class="cita-fuente" style="margin-top:9px">Saturno-Hernández (2015, p. 30)</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <span class="etiqueta-num">Función 2</span>
+        <h4>Organización</h4>
+        <p>Integrar las actividades de las distintas áreas y definir responsabilidades para lograr la eficacia de los procesos, mediante un enfoque por procesos riguroso.</p>
+        <p class="cita-fuente" style="margin-top:9px">Hernández Palma et al. (2020)</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <span class="etiqueta-num">Función 3</span>
+        <h4>Dirección</h4>
+        <p>Establecer un clima organizacional afable que permita a los colaboradores sentirse empoderados; el capital humano se concibe como el activo más importante, no como recurso reemplazable.</p>
+        <p class="cita-fuente" style="margin-top:9px">Hernández Palma et al. (2020)</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <span class="etiqueta-num">Función 4</span>
+        <h4>Control</h4>
+        <p>Medición periódica y planificada de indicadores para verificar que se mantienen los niveles de calidad previamente fijados como aceptables.</p>
+        <p class="cita-fuente" style="margin-top:9px">Saturno-Hernández (2015, p. 30)</p>
+      </div>
+    </div>
+
+    <h3>Los cuatro estilos gerenciales y su efecto sobre la productividad</h3>
+    <p>A partir de la clasificación de Likert (1961), Hernández Palma et al. (2020) vinculan cada sistema organizativo con un estilo directivo y con una concepción distinta de la productividad. El contraste es directo: a mayor participación del colaborador, mayor sostenibilidad del resultado.</p>
+
+    <figure>
+      <svg class="esquema" viewBox="0 0 900 250" role="img" aria-label="Escala de cuatro estilos gerenciales, de autoritario-coercitivo a participativo, con nivel creciente de participación del colaborador">
+        <defs>
+          <linearGradient id="gradEstilos" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#eb6834"/><stop offset="38%" stop-color="#eda100"/>
+            <stop offset="70%" stop-color="#2a78d6"/><stop offset="100%" stop-color="#1baf7a"/>
+          </linearGradient>
+        </defs>
+        <rect x="40" y="112" width="820" height="7" rx="3.5" fill="url(#gradEstilos)"/>
+        <g>
+          <circle cx="115" cy="115.5" r="12" fill="#eb6834" stroke="var(--surface-1)" stroke-width="3"/>
+          <text class="txt-svg-b" x="115" y="72" text-anchor="middle">Autoritario</text>
+          <text class="txt-svg-b" x="115" y="90" text-anchor="middle">coercitivo</text>
+          <text class="txt-svg" x="115" y="152" text-anchor="middle">Sobreexplotación</text>
+          <text class="txt-svg" x="115" y="170" text-anchor="middle">de recursos</text>
+          <text class="txt-svg-s" x="115" y="192" text-anchor="middle">Rotación y ausentismo</text>
+        </g>
+        <g>
+          <circle cx="365" cy="115.5" r="12" fill="#eda100" stroke="var(--surface-1)" stroke-width="3"/>
+          <text class="txt-svg-b" x="365" y="72" text-anchor="middle">Autoritario</text>
+          <text class="txt-svg-b" x="365" y="90" text-anchor="middle">benevolente</text>
+          <text class="txt-svg" x="365" y="152" text-anchor="middle">Decide bajo</text>
+          <text class="txt-svg" x="365" y="170" text-anchor="middle">supervisión estrecha</text>
+          <text class="txt-svg-s" x="365" y="192" text-anchor="middle">Conflictos internos</text>
+        </g>
+        <g>
+          <circle cx="615" cy="115.5" r="12" fill="#2a78d6" stroke="var(--surface-1)" stroke-width="3"/>
+          <text class="txt-svg-b" x="615" y="72" text-anchor="middle">Consultivo</text>
+          <text class="txt-svg-b" x="615" y="90" text-anchor="middle">(burocrático)</text>
+          <text class="txt-svg" x="615" y="152" text-anchor="middle">Opina, la dirección</text>
+          <text class="txt-svg" x="615" y="170" text-anchor="middle">decide</text>
+          <text class="txt-svg-s" x="615" y="192" text-anchor="middle">Asignación adecuada</text>
+        </g>
+        <g>
+          <circle cx="845" cy="115.5" r="12" fill="#1baf7a" stroke="var(--surface-1)" stroke-width="3"/>
+          <text class="txt-svg-b" x="845" y="72" text-anchor="end">Participativo</text>
+          <text class="txt-svg-b" x="845" y="90" text-anchor="end">(humanista)</text>
+          <text class="txt-svg" x="845" y="152" text-anchor="end">Decisión repartida</text>
+          <text class="txt-svg" x="845" y="170" text-anchor="end">en la organización</text>
+          <text class="txt-svg-s" x="845" y="192" text-anchor="end">Compromiso y desarrollo</text>
+        </g>
+        <text class="txt-svg-s" x="40" y="228">− participación del colaborador</text>
+        <text class="txt-svg-s" x="860" y="228" text-anchor="end">+ participación del colaborador</text>
+      </svg>
+      <figcaption><b>Figura 1.</b> Escala de estilos gerenciales según Likert y su relación con la productividad. Elaboración propia a partir de Hernández Palma et al. (2020).</figcaption>
+    </figure>
+
+    <h3>Los tres retos del gerente contemporáneo en una IPS</h3>
+    <div class="rejilla r3">
+      <div class="tarjeta">
+        <span class="etiqueta-num">Reto 1</span>
+        <h4>Generar productividad</h4>
+        <p>Conocer el negocio, establecer metas claras y garantizar la gestión efectiva de los recursos; además, convencer y persuadir al personal de que ser más productivos también les beneficia.</p>
+      </div>
+      <div class="tarjeta">
+        <span class="etiqueta-num">Reto 2</span>
+        <h4>Generar compromiso</h4>
+        <p>El compromiso incide de manera definitiva en la productividad. Exige resaltar de forma continua la importancia de la fuerza laboral y motivarla con estrategias de empoderamiento.</p>
+      </div>
+      <div class="tarjeta">
+        <span class="etiqueta-num">Reto 3</span>
+        <h4>Generar aprendizaje continuo</h4>
+        <p>Establecer qué se conoce, dónde está ese conocimiento y cómo puede utilizarse para mejorar la productividad, modificando normas, procesos y formas de medir el desempeño.</p>
+      </div>
+    </div>
+    <p class="cita-fuente">Los tres retos y sus descripciones proceden de Hernández Palma et al. (2020).</p>
+
+    <blockquote>
+      <p>«Producir más basados en la sobreexplotación de los recursos no significa producir mejor; mucho menos si se tratan de los, mal llamados, recursos humanos».</p>
+      <cite>Hernández Palma, H. G., Pitre Redondo, R. y De la Ossa Guerra, S. (2020)</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ================= SECCIÓN 2 ================= -->
+<section class="bloque" id="s2">
+  <div class="wrap">
+    <div class="cab-seccion">
+      <div class="num-seccion">2</div>
+      <div>
+        <h2>Gestión del tiempo como recurso corporativo</h2>
+        <p class="sub">El tiempo se presupuesta como el dinero: es finito y se contabiliza</p>
+      </div>
+    </div>
+
+    <p>La gestión del tiempo se define como «la disciplina de aplicar métodos probados para aumentar la eficiencia, permitiendo recuperar tiempo perdido por malos hábitos y desorganización» (<i>Guía integral de gestión por procesos y productividad personal</i>, s.f.). Tratado como recurso corporativo, el tiempo deja de ser una variable elástica y pasa a presupuestarse: la guía subraya la necesidad de «aprender a decir "no" cuando la capacidad está al límite».</p>
+
+    <h3>El costo cuantificado de los malos hábitos</h3>
+    <div class="stats">
+      <div class="stat">
+        <span class="cifra">15–20<small>%</small></span>
+        <span class="desc">de caída en la productividad por realizar varias tareas a la vez: el cerebro gasta energía «cambiando de marcha».</span>
+        <span class="fuente">Guía integral (s.f.)</span>
+      </div>
+      <div class="stat">
+        <span class="cifra">2–3<small> h</small></span>
+        <span class="desc">diarias consumidas por redes sociales, en intervalos aparentemente inofensivos de 5 minutos.</span>
+        <span class="fuente">Guía integral (s.f.)</span>
+      </div>
+      <div class="stat">
+        <span class="cifra">1<small> h</small></span>
+        <span class="desc">diaria recuperable con organización del espacio físico y digital, al reducir el tiempo de búsqueda.</span>
+        <span class="fuente">Guía integral (s.f.)</span>
+      </div>
+      <div class="stat">
+        <span class="cifra">20/80</span>
+        <span class="desc">el 20 % de las actividades genera el 80 % de los resultados: deben programarse en las horas de mayor energía.</span>
+        <span class="fuente">Guía integral (s.f.)</span>
+      </div>
+    </div>
+
+    <figure>
+      <div style="margin-bottom:20px">
+        <h4 style="margin:0 0 4px">Tiempo diario recuperable según el hábito intervenido</h4>
+        <p style="font-size:13.5px;color:var(--ink-500);margin:0">Horas por día, valores máximos reportados</p>
+      </div>
+      <div id="grafico">
+        <div class="gr-fila">
+          <div class="gr-etq">Uso de redes sociales</div>
+          <div class="gr-pista"><div class="gr-barra" data-val="3" data-tip="Hasta 3 h diarias en intervalos de 5 minutos. Se recomienda apagar notificaciones y fijar horarios de consulta."><span class="gr-val">3 h</span></div></div>
+        </div>
+        <div class="gr-fila">
+          <div class="gr-etq">Desorden físico y digital</div>
+          <div class="gr-pista"><div class="gr-barra" data-val="1" data-tip="Hasta 1 h diaria perdida en búsquedas. Se recupera eliminando lo que no sea herramienta de uso diario."><span class="gr-val">1 h</span></div></div>
+        </div>
+        <div class="gr-eje"><span>0 h</span><span>1 h</span><span>2 h</span><span>3 h</span></div>
+      </div>
+      <button class="btn-tabla" id="btnTabla" aria-expanded="false">Ver como tabla</button>
+      <div class="tabla-alt" id="tablaAlt">
+        <div class="tabla-env">
+          <table>
+            <thead><tr><th>Hábito</th><th>Tiempo diario</th><th>Intervención sugerida</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Uso de redes sociales</strong></td><td>2 a 3 horas</td><td>Apagar notificaciones y establecer horarios fijos de consulta</td></tr>
+              <tr><td><strong>Desorden físico y digital</strong></td><td>Hasta 1 hora</td><td>Eliminar lo que no sea herramienta diaria; carpetas secundarias para lo no actual</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption><b>Figura 2.</b> Tiempo diario recuperable por hábito. Elaboración propia con datos de la <i>Guía integral de gestión por procesos y productividad personal</i> (s.f.).</figcaption>
+    </figure>
+
+    <h3>Prácticas de organización del tiempo</h3>
+    <div class="rejilla r2">
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h4>Rutina y horas punta</h4>
+        <p>Fijar horarios estables de sueño (8 horas), meditación y ejercicio; identificar los momentos de mayor energía personal y reservarlos para las tareas más exigentes.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div>
+        <h4>Agrupación de tareas (<i>batching</i>)</h4>
+        <p>Realizar juntas las actividades similares —contestar todos los correos en un solo bloque— o agruparlas por cercanía geográfica, para reducir desplazamiento y agotamiento mental.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div>
+        <h4>Purga periódica</h4>
+        <p>Revisar cada mes listas de contactos, archivos y materiales para eliminar lo irrelevante antes de que se acumule y vuelva a generar tiempo de búsqueda.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h4>Segmentación de la jornada</h4>
+        <p>Descansos de 10 minutos cada 2 horas para caminar y oxigenar el cerebro: mejora la calidad del trabajo y reduce los errores por fatiga.</p>
+      </div>
+    </div>
+
+    <div class="aviso">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <p><strong>Aplicación al sector salud.</strong> La lógica del tiempo como recurso corporativo enlaza con la dimensión de <strong>oportunidad</strong> de la calidad asistencial, definida por el IOM (2001) como «reducir las esperas y, a veces perjudiciales, retrasos tanto para los que reciben como para los que proveen la atención sanitaria» (citado en Saturno-Hernández, 2015, p. 21). El tiempo mal gestionado dentro de la institución se traduce en espera para el paciente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECCIÓN 3 ================= -->
+<section class="bloque" id="s3">
+  <div class="wrap">
+    <div class="cab-seccion">
+      <div class="num-seccion">3</div>
+      <div>
+        <h2>Estrategias gerenciales frente a limitaciones personales y contextuales</h2>
+        <p class="sub">Saber, querer y poder: las tres barreras de la mejora y sus contramedidas</p>
+      </div>
+    </div>
+
+    <p>Saturno-Hernández (2015) plantea que la ausencia de un programa de gestión de la calidad rara vez se explica por falta de evidencia sobre sus beneficios. Los argumentos posibles «pueden resumirse en tres: ignorancia, inercia e incompetencia» (p. 32), y su superación exige, en sus términos, <strong>saber, querer y poder</strong>. Esta tríada ofrece un marco para clasificar tanto las limitaciones personales del directivo como las contextuales de la institución.</p>
+
+    <div class="tabla-env">
+      <table>
+        <caption><b>Tabla 1</b>Barreras para la mejora de la calidad y estrategias gerenciales de respuesta</caption>
+        <thead>
+          <tr><th style="width:20%">Barrera</th><th style="width:14%">Requisito</th><th style="width:33%">Cómo se manifiesta</th><th style="width:33%">Estrategia de respuesta</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="celda-dim"><span class="punto" style="background:#eb6834"></span>Ignorancia</span></td>
+            <td><strong>Saber</strong></td>
+            <td>No se sabe en qué consisten los programas de gestión de la calidad ni cómo ponerlos en marcha. La calidad no forma parte de la formación de todos los profesionales ni de los gestores.</td>
+            <td>Aprendizaje continuo como reto gerencial: establecer qué se conoce, dónde está ese conocimiento y cómo utilizarlo (Hernández Palma et al., 2020). Formación metodológica del personal.</td>
+          </tr>
+          <tr>
+            <td><span class="celda-dim"><span class="punto" style="background:#eda100"></span>Inercia</span></td>
+            <td><strong>Querer</strong></td>
+            <td>Saber no basta: los condicionantes adversos se refuerzan con el poder de la inercia, «fácilmente asociada a la indecisión».</td>
+            <td>Capacidad creativa y ejercicio del liderazgo profesional: pasar del compromiso implícito a un compromiso explícito y operativo con la calidad.</td>
+          </tr>
+          <tr>
+            <td><span class="celda-dim"><span class="punto" style="background:#2a78d6"></span>Incompetencia</span></td>
+            <td><strong>Poder</strong></td>
+            <td>Se sabe y existe la posibilidad de vencer la inercia, pero no se ponen en marcha las acciones: «un síntoma de cierta incompetencia, sobre todo en el nivel gestor».</td>
+            <td>Enfoque interno de autoevaluación, adaptado a las condiciones locales, en el que los evaluados participan en el establecimiento de criterios e indicadores.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cita-fuente">Elaboración propia a partir de Saturno-Hernández (2015, pp. 32–33) y Hernández Palma et al. (2020).</p>
+
+    <h3>Limitaciones personales: la procrastinación y sus contramedidas</h3>
+    <p>En el plano individual, la <i>Guía integral</i> (s.f.) señala que la procrastinación «suele derivar de la falta de motivación o energía» y propone tres respuestas diferenciadas según su causa:</p>
+
+    <div class="rejilla r3">
+      <div class="tarjeta">
+        <span class="etiqueta-num">Estrategia 1</span>
+        <h4>Atacar lo difícil primero</h4>
+        <p>Aprovechar la energía máxima del inicio del día para eliminar la ansiedad que generan las tareas pendientes.</p>
+      </div>
+      <div class="tarjeta">
+        <span class="etiqueta-num">Estrategia 2</span>
+        <h4>Desglose de proyectos</h4>
+        <p>Dividir una meta intimidante en micro-tareas manejables, de modo que el avance sea verificable.</p>
+      </div>
+      <div class="tarjeta">
+        <span class="etiqueta-num">Estrategia 3</span>
+        <h4>Procrastinación útil</h4>
+        <p>Evaluar si el retraso responde a una falta real de recursos o conocimientos; si es así, usar la espera para capacitarse o reunir los medios.</p>
+      </div>
+    </div>
+
+    <h3>Limitaciones contextuales: delegación y sostenibilidad</h3>
+    <ul class="lista-check">
+      <li><span class="mk"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Delegación efectiva.</strong> Identificar a la persona adecuada para las tareas secundarias y evitar la «trampa de la perfección»: es preferible un trabajo efectivo a tiempo que uno perfecto retrasado (<i>Guía integral</i>, s.f.).</span></li>
+      <li><span class="mk"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Escucha biológica.</strong> Identificar el ciclo natural de sueño y respetar las señales de agotamiento del cuerpo para evitar el <i>burnout</i> (<i>Guía integral</i>, s.f.).</span></li>
+      <li><span class="mk"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Riesgo de la sobrecarga sostenida.</strong> Si el empleado trabaja más tiempo, de manera continua y con carga elevada, puede verse afectado física y mentalmente, lo que incentiva accidentes de trabajo y enfermedades laborales, entre ellas el estrés (Hernández Palma et al., 2020).</span></li>
+      <li><span class="mk"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Costo diferido del estilo coercitivo.</strong> Pasado cierto tiempo, la institución afronta pérdidas de capacidad productiva por aumento de las tasas de rotación y ausentismo (Hernández Palma et al., 2020).</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SECCIÓN 4 ================= -->
+<section class="bloque" id="s4">
+  <div class="wrap">
+    <div class="cab-seccion">
+      <div class="num-seccion">4</div>
+      <div>
+        <h2>Técnicas de control en salud y uso de indicadores</h2>
+        <p class="sub">«Lo que no se mide no se conoce bien, lo que no se conoce no se puede mejorar»</p>
+      </div>
+    </div>
+
+    <blockquote>
+      <p>«La mejora de la calidad de los servicios de salud precisa una atención específica, continuada y practicada con una metodología rigurosa […] pero que siempre ha de venir acompañada de medición. Lo que no se mide no se conoce bien, lo que no se conoce no se puede mejorar, y la mejora conseguida sólo puede tenerse como cierta si se documenta adecuadamente».</p>
+      <cite>Saturno-Hernández (2015), Presentación, p. 11</cite>
+    </blockquote>
+
+    <h3>Qué medimos: las seis dimensiones clave de la calidad</h3>
+    <p>Antes de construir un indicador es necesario definir qué se entiende por calidad, «para dar validez a su medición y mejora» (Saturno-Hernández, 2015, p. 17). El esquema del Institute of Medicine es el que ha servido de base para la búsqueda y clasificación de indicadores para monitorizar la calidad de los sistemas de salud.</p>
+
+    <div class="tabla-env">
+      <table>
+        <caption><b>Tabla 2</b>Las seis dimensiones clave de la calidad (IOM, 2001)</caption>
+        <thead><tr><th style="width:26%">Dimensión</th><th>Definición</th></tr></thead>
+        <tbody>
+          <tr><td><span class="celda-dim"><span class="punto" style="background:#e34948"></span>Seguridad</span></td><td>Evitar lesiones a causa de la atención sanitaria, que se supone debe ser beneficiosa.</td></tr>
+          <tr><td><span class="celda-dim"><span class="punto" style="background:#2a78d6"></span>Efectividad</span></td><td>Proveer servicios basados en el conocimiento científico a todos los que pueden beneficiarse de ellos, y no proveerlos a aquellos que probablemente no se beneficien (evitar sub y sobre utilización respectivamente).</td></tr>
+          <tr><td><span class="celda-dim"><span class="punto" style="background:#1baf7a"></span>Servicio centrado en el paciente</span></td><td>Proveer atención sanitaria que es respetuosa con el paciente y que responde a sus preferencias individuales, necesidades y valores, asegurando que éstos guíen todas las decisiones clínicas.</td></tr>
+          <tr><td><span class="celda-dim"><span class="punto" style="background:#eda100"></span>Oportunidad</span></td><td>Reducir las esperas y, a veces perjudiciales, retrasos tanto para los que reciben como para los que proveen la atención sanitaria.</td></tr>
+          <tr><td><span class="celda-dim"><span class="punto" style="background:#eb6834"></span>Eficiencia</span></td><td>Evitar desperdicio de equipamiento, insumos, ideas y energía.</td></tr>
+          <tr><td><span class="celda-dim"><span class="punto" style="background:#4a3aa7"></span>Equidad</span></td><td>Proveer servicios que no varían en calidad según características personales tales como género, etnia, localización geográfica y estatus socioeconómico.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cita-fuente">Nota. Reproducido del cuadro 1.2 de Saturno-Hernández (2015, p. 21), adaptado de Institute of Medicine, <i>Crossing the Quality Chasm</i> (2001). Referidas fundamentalmente a la atención sanitaria individual, no a las poblaciones o comunidades.</p>
+
+    <h3>Criterio, estándar e indicador: tres referentes distintos</h3>
+    <p>Los criterios son «las herramientas o referentes con los cuales se mide la calidad» (Saturno-Hernández, 2015, p. 85). El indicador es un tipo particular de criterio: «un indicador en realidad es un criterio, sólo que especial, porque tiene que representar o resumir al máximo la calidad de lo que queremos monitorizar. En este sentido podemos decir que <strong>todos los indicadores son criterios, aunque no todos los criterios son buenos indicadores</strong>» (p. 87).</p>
+
+    <figure>
+      <svg class="esquema" viewBox="0 0 900 210" role="img" aria-label="Esquema de las siete características que deben cumplir los criterios de calidad">
+        <g>
+          <rect x="10" y="30" width="118" height="58" rx="10" fill="var(--acento-suave)" stroke="var(--acento)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="69" y="56" text-anchor="middle" style="font-size:14px">Relevantes</text>
+          <text class="txt-svg-s" x="69" y="74" text-anchor="middle">esenciales</text>
+        </g>
+        <g>
+          <rect x="138" y="30" width="118" height="58" rx="10" fill="var(--acento-suave)" stroke="var(--acento)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="197" y="56" text-anchor="middle" style="font-size:14px">Realistas</text>
+          <text class="txt-svg-s" x="197" y="74" text-anchor="middle">alcanzables</text>
+        </g>
+        <g>
+          <rect x="266" y="30" width="118" height="58" rx="10" fill="var(--acento-suave)" stroke="var(--acento)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="325" y="56" text-anchor="middle" style="font-size:14px">Aceptables</text>
+          <text class="txt-svg-s" x="325" y="74" text-anchor="middle">sin controversia</text>
+        </g>
+        <g>
+          <rect x="394" y="30" width="118" height="58" rx="10" fill="var(--acento-suave)" stroke="var(--acento)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="453" y="56" text-anchor="middle" style="font-size:14px">Válidos</text>
+          <text class="txt-svg-s" x="453" y="74" text-anchor="middle">miden lo que dicen</text>
+        </g>
+        <g>
+          <rect x="522" y="30" width="118" height="58" rx="10" fill="var(--acento-suave)" stroke="var(--acento)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="581" y="56" text-anchor="middle" style="font-size:14px">Medibles</text>
+          <text class="txt-svg-s" x="581" y="74" text-anchor="middle">cuantificables</text>
+        </g>
+        <g>
+          <rect x="650" y="30" width="118" height="58" rx="10" fill="var(--acento-suave)" stroke="var(--acento)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="709" y="56" text-anchor="middle" style="font-size:14px">Fiables</text>
+          <text class="txt-svg-s" x="709" y="74" text-anchor="middle">reproducibles</text>
+        </g>
+        <g>
+          <rect x="778" y="30" width="112" height="58" rx="10" fill="var(--acento)" stroke="var(--acento)" stroke-width="1.5"/>
+          <text class="txt-svg-b txt-blanco" x="834" y="56" text-anchor="middle" style="font-size:14px">Pocos</text>
+          <text class="txt-svg-s txt-blanco" x="834" y="74" text-anchor="middle" style="opacity:.85">menos de 10</text>
+        </g>
+        <line x1="10" y1="120" x2="890" y2="120" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="txt-svg" x="10" y="148">Un <tspan font-weight="700">criterio</tspan> mide el nivel de calidad de un aspecto concreto.</text>
+        <text class="txt-svg" x="10" y="172">Un <tspan font-weight="700">estándar</tspan> es el requisito exigible que se comprueba en una auditoría o acreditación.</text>
+        <text class="txt-svg" x="10" y="196">Un <tspan font-weight="700">indicador</tspan> resume al máximo la calidad de lo que se quiere monitorizar; sirve de cribaje, no de diagnóstico.</text>
+      </svg>
+      <figcaption><b>Figura 3.</b> Características que deben cumplir los criterios de calidad y distinción entre criterio, estándar e indicador. Elaboración propia a partir del cuadro 4.1 de Saturno-Hernández (2015, pp. 87–88).</figcaption>
+    </figure>
+
+    <h3>Técnicas de análisis y control</h3>
+    <p>El manual desarrolla en detalle cuatro herramientas para analizar problemas de calidad, «los más útiles y utilizados para analizar problemas de forma grupal y cualitativa» (Saturno-Hernández, 2015, p. 63), además del control estadístico para la monitorización continua.</p>
+
+    <div class="rejilla r2">
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="6" y="8" width="3.5" height="10"/><rect x="11.5" y="11" width="3.5" height="7"/><rect x="17" y="14" width="3.5" height="4"/></svg></div>
+        <h4>Diagrama de Pareto</h4>
+        <p>Ordena las categorías por frecuencia para decidir por dónde empezar. Útil para presentar estratificaciones por variables categóricas y para decidir sobre el diseño de la intervención.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><path d="M12 12h9M12 12 4 6M12 12l-8 6M21 12l-4-4M21 12l-4 4"/></svg></div>
+        <h4>Diagrama de causa-efecto (Ishikawa)</h4>
+        <p>«Probablemente lo más frecuente e incluso lo aconsejable cuando no disponemos de datos del problema». Descompone la oportunidad de mejora en elementos identificables, medibles y operativos.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1"/><path d="M12 7v4M12 11 8 15M12 11l4 4"/><rect x="3" y="15" width="10" height="6" rx="1" transform="rotate(0 8 18)"/><rect x="15" y="15" width="7" height="6" rx="1"/></svg></div>
+        <h4>Flujograma</h4>
+        <p>Representación gráfica del proceso que permite identificar situaciones en las que una tarea no puede empezar porque la anterior no concluyó adecuadamente, y localizar nódulos de contingencia.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ico-caja"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M6 14l3-4 3 2 3-5 3 3"/><path d="M6 8h15M6 18h15" stroke-dasharray="3 3"/></svg></div>
+        <h4>Gráficos de control estadístico</h4>
+        <p>«Método de elección para monitorizar indicadores que se miden de forma continua o muy frecuente (como mínimo cada mes)». Determinan si los valores están dentro de lo esperado dada la variabilidad.</p>
+      </div>
+    </div>
+
+    <figure>
+      <svg class="esquema" viewBox="0 0 900 300" role="img" aria-label="Esqueleto de un diagrama de causa-efecto o de Ishikawa con seis grupos de causas apuntando a un problema de calidad">
+        <line x1="40" y1="150" x2="700" y2="150" stroke="var(--ink-500)" stroke-width="2.5"/>
+        <polygon points="700,142 720,150 700,158" fill="var(--ink-500)"/>
+        <rect x="724" y="122" width="166" height="56" rx="10" fill="var(--ink-900)"/>
+        <text class="txt-svg-b txt-blanco" x="807" y="146" text-anchor="middle">Problema de</text>
+        <text class="txt-svg-b txt-blanco" x="807" y="164" text-anchor="middle">calidad a analizar</text>
+
+        <g stroke="var(--serie-1)" stroke-width="2">
+          <line x1="140" y1="60" x2="200" y2="150"/><line x1="330" y1="60" x2="390" y2="150"/><line x1="520" y1="60" x2="580" y2="150"/>
+        </g>
+        <g stroke="var(--serie-2)" stroke-width="2">
+          <line x1="140" y1="240" x2="200" y2="150"/><line x1="330" y1="240" x2="390" y2="150"/><line x1="520" y1="240" x2="580" y2="150"/>
+        </g>
+        <g class="txt-svg-b" text-anchor="middle">
+          <text x="140" y="50">Personal</text><text x="330" y="50">Procedimientos</text><text x="520" y="50">Equipamiento</text>
+          <text x="140" y="262">Insumos</text><text x="330" y="262">Organización</text><text x="520" y="262">Usuario / entorno</text>
+        </g>
+        <g class="txt-svg-s" text-anchor="middle">
+          <text x="140" y="34">causas potenciales</text><text x="330" y="34">causas potenciales</text><text x="520" y="34">causas potenciales</text>
+          <text x="140" y="280">causas potenciales</text><text x="330" y="280">causas potenciales</text><text x="520" y="280">causas potenciales</text>
+        </g>
+      </svg>
+      <figcaption><b>Figura 4.</b> Estructura del diagrama de causa-efecto para el análisis de problemas de calidad. Los grupos de causas son ilustrativos. Elaboración propia a partir de Saturno-Hernández (2015, cap. 3).</figcaption>
+    </figure>
+
+    <div class="aviso">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <p><strong>La monitorización sola no basta.</strong> Saturno-Hernández (2015) advierte que, de los tres enfoques —planificación, monitorización y ciclos de mejora—, «el central es el de ciclos de mejora. Sin el complemento de este enfoque, la monitorización y planificación pueden ser inútiles o, como mínimo, insuficientes para gestionar y mejorar la calidad» (p. 11).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECCIÓN 5 ================= -->
+<section class="bloque" id="s5">
+  <div class="wrap">
+    <div class="cab-seccion">
+      <div class="num-seccion">5</div>
+      <div>
+        <h2>Gestión por procesos en sistemas integrados de salud</h2>
+        <p class="sub">De la organización vertical por áreas a la organización horizontal orientada al valor</p>
+      </div>
+    </div>
+
+    <p>La gestión por procesos «no se define como una herramienta o metodología aislada, sino como un modelo de organización que sirve de base para marcos de trabajo como Lean Six Sigma», cuyo enfoque principal es «la entrega de valor al cliente y la búsqueda constante del mejoramiento continuo» (<i>Guía integral</i>, s.f.). En el contexto de las IPS, Hernández Palma et al. (2020) argumentan que este enfoque «permite a las empresas integrar las actividades de sus distintas áreas y definir las responsabilidades, y así lograr la eficacia de los procesos».</p>
+
+    <div class="tabla-env">
+      <table>
+        <caption><b>Tabla 3</b>Gestión funcional frente a gestión por procesos</caption>
+        <thead><tr><th style="width:20%">Característica</th><th style="width:40%">Gestión funcional (tradicional)</th><th style="width:40%">Gestión por procesos (moderna)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Estructura</strong></td><td>Vertical y jerárquica.</td><td>Horizontal.</td></tr>
+          <tr><td><strong>Enfoque</strong></td><td>Cumplimiento de tareas por área.</td><td>Orientada al valor para el cliente.</td></tr>
+          <tr><td><strong>Objetivos</strong></td><td>Específicos de cada departamento.</td><td>Alineados a la estrategia global y al cliente.</td></tr>
+          <tr><td><strong>Resultado</strong></td><td>El éxito del área no garantiza el del producto.</td><td>El valor se genera a la salida de los procesos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cita-fuente">Nota. Adaptado de la <i>Guía integral de gestión por procesos y productividad personal</i> (s.f.).</p>
+
+    <h3>Los nueve elementos de un proceso</h3>
+    <p>Un proceso se define como «un conjunto de actividades repetitivas y sistemáticas que transforman entradas en salidas para obtener un objetivo» (<i>Guía integral</i>, s.f.). Sus nueve elementos constitutivos ordenan tanto el mapeo como la posterior construcción de indicadores.</p>
+
+    <figure>
+      <svg class="esquema" viewBox="0 0 900 260" role="img" aria-label="Esquema de los nueve elementos de un proceso: proveedor, entradas, actividades, salidas y cliente, con dueño, objetivo, alcance e indicadores">
+        <rect x="8" y="86" width="128" height="66" rx="11" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="txt-svg-b" x="72" y="114" text-anchor="middle">Proveedor</text>
+        <text class="txt-svg-s" x="72" y="132" text-anchor="middle">entrega las entradas</text>
+
+        <rect x="156" y="86" width="128" height="66" rx="11" fill="var(--acento-suave)" stroke="var(--acento)" stroke-width="1.5"/>
+        <text class="txt-svg-b" x="220" y="114" text-anchor="middle">Entradas</text>
+        <text class="txt-svg-s" x="220" y="132" text-anchor="middle">insumos e información</text>
+
+        <rect x="304" y="70" width="256" height="98" rx="12" fill="var(--acento)" stroke="var(--acento)"/>
+        <text class="txt-svg-b txt-blanco" x="432" y="104" text-anchor="middle" style="font-size:15px">Actividades</text>
+        <text class="txt-svg-s txt-blanco" x="432" y="126" text-anchor="middle" style="opacity:.9">pasos secuenciales del proceso</text>
+        <text class="txt-svg-s txt-blanco" x="432" y="146" text-anchor="middle" style="opacity:.9">Alcance: de la actividad 1 a la final</text>
+
+        <rect x="580" y="86" width="128" height="66" rx="11" fill="var(--acento-suave)" stroke="var(--acento)" stroke-width="1.5"/>
+        <text class="txt-svg-b" x="644" y="114" text-anchor="middle">Salidas</text>
+        <text class="txt-svg-s" x="644" y="132" text-anchor="middle">producto o servicio</text>
+
+        <rect x="728" y="86" width="128" height="66" rx="11" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="txt-svg-b" x="792" y="114" text-anchor="middle">Cliente</text>
+        <text class="txt-svg-s" x="792" y="132" text-anchor="middle">interno o externo</text>
+
+        <g stroke="var(--ink-400)" stroke-width="1.8" fill="none">
+          <path d="M136 119h14"/><path d="M284 119h14"/><path d="M560 119h14"/><path d="M708 119h14"/>
+        </g>
+        <g fill="var(--ink-400)">
+          <polygon points="150,114 158,119 150,124"/><polygon points="298,114 306,119 298,124"/>
+          <polygon points="574,114 582,119 574,124"/><polygon points="722,114 730,119 722,124"/>
+        </g>
+
+        <rect x="156" y="196" width="252" height="48" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="txt-svg-b" x="282" y="217" text-anchor="middle">Dueño del proceso</text>
+        <text class="txt-svg-s" x="282" y="234" text-anchor="middle">responsable global de su gestión</text>
+
+        <rect x="428" y="196" width="252" height="48" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="txt-svg-b" x="554" y="217" text-anchor="middle">Objetivo e indicadores</text>
+        <text class="txt-svg-s" x="554" y="234" text-anchor="middle">fórmulas que miden si se logra</text>
+
+        <text class="txt-svg-s" x="8" y="34">Los 9 elementos: proveedor · entradas · actividades · salidas · cliente · alcance · dueño · objetivo · indicadores</text>
+      </svg>
+      <figcaption><b>Figura 5.</b> Los nueve elementos de un proceso. Elaboración propia a partir de la <i>Guía integral de gestión por procesos y productividad personal</i> (s.f.).</figcaption>
+    </figure>
+
+    <h3>El ciclo de mejora como eje del sistema de gestión de la calidad</h3>
+    <p>En servicios de salud, la implantación de la gestión por procesos se articula con el <strong>ciclo de mejora</strong>, que Saturno-Hernández (2015) describe como «el grupo de actividades central y crucial de cualquier programa de gestión de la calidad y el que más necesita de un enfoque interno, de autocompromiso» (p. 30). Su esquema de referencia es el ciclo de Shewhart, popularizado por Deming y conocido como PDCA (<i>plan-do-check-act</i>) o PDSA (<i>plan-do-study-act</i>), «probablemente el modelo más citado, adaptado y referenciado en la actualidad» (p. 31).</p>
+
+    <figure>
+      <svg class="esquema" viewBox="0 0 900 330" role="img" aria-label="Ciclo de mejora de la calidad en ocho pasos, desde la identificación de oportunidades hasta la reevaluación">
+        <circle cx="450" cy="165" r="112" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 6"/>
+        <text class="txt-svg-b" x="450" y="152" text-anchor="middle" style="font-size:17px">Ciclo de</text>
+        <text class="txt-svg-b" x="450" y="176" text-anchor="middle" style="font-size:17px">mejora</text>
+        <text class="txt-svg-s" x="450" y="200" text-anchor="middle">PDCA / PDSA</text>
+
+        <g>
+          <rect x="352" y="8" width="196" height="42" rx="9" fill="var(--acento)"/>
+          <text class="txt-svg-b txt-blanco" x="450" y="26" text-anchor="middle">1 · Identificar</text>
+          <text class="txt-svg-s txt-blanco" x="450" y="42" text-anchor="middle" style="opacity:.88">oportunidades de mejora</text>
+        </g>
+        <g>
+          <rect x="626" y="60" width="196" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="724" y="78" text-anchor="middle">2 · Analizar</text>
+          <text class="txt-svg-s" x="724" y="94" text-anchor="middle">el problema seleccionado</text>
+        </g>
+        <g>
+          <rect x="678" y="144" width="196" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="776" y="162" text-anchor="middle">3 · Construir criterios</text>
+          <text class="txt-svg-s" x="776" y="178" text-anchor="middle">e indicadores de medida</text>
+        </g>
+        <g>
+          <rect x="626" y="228" width="196" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="724" y="246" text-anchor="middle">4 · Evaluar</text>
+          <text class="txt-svg-s" x="724" y="262" text-anchor="middle">el nivel de calidad</text>
+        </g>
+        <g>
+          <rect x="352" y="280" width="196" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="450" y="298" text-anchor="middle">5 · Analizar los datos</text>
+          <text class="txt-svg-s" x="450" y="314" text-anchor="middle">y discutir resultados</text>
+        </g>
+        <g>
+          <rect x="78" y="228" width="196" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="176" y="246" text-anchor="middle">6 · Diseñar</text>
+          <text class="txt-svg-s" x="176" y="262" text-anchor="middle">la intervención</text>
+        </g>
+        <g>
+          <rect x="26" y="144" width="196" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text class="txt-svg-b" x="124" y="162" text-anchor="middle">7 · Implantar</text>
+          <text class="txt-svg-s" x="124" y="178" text-anchor="middle">y dar seguimiento</text>
+        </g>
+        <g>
+          <rect x="78" y="60" width="196" height="42" rx="9" fill="var(--serie-2)"/>
+          <text class="txt-svg-b txt-blanco" x="176" y="78" text-anchor="middle">8 · Reevaluar</text>
+          <text class="txt-svg-s txt-blanco" x="176" y="94" text-anchor="middle" style="opacity:.88">y documentar la mejora</text>
+        </g>
+      </svg>
+      <figcaption><b>Figura 6.</b> Pasos del ciclo de mejora de la calidad. Elaboración propia a partir de la estructura de capítulos de Saturno-Hernández (2015, pp. 9 y 14).</figcaption>
+    </figure>
+
+    <h3>Cinco fases para implantar la gestión por procesos</h3>
+    <div class="rejilla r3">
+      <div class="tarjeta"><span class="etiqueta-num">Fase 1</span><h4>Planificación</h4><p>Definición del alcance y de los recursos del proyecto de implantación.</p></div>
+      <div class="tarjeta"><span class="etiqueta-num">Fase 2</span><h4>Relevamiento y mapeo</h4><p>Reuniones, entrevistas y trabajo de campo para identificar interacciones, flujos y relaciones proveedor-cliente.</p></div>
+      <div class="tarjeta"><span class="etiqueta-num">Fase 3</span><h4>Documentación</h4><p>Creación de estándares —manuales o fichas— para eliminar ambigüedades.</p></div>
+      <div class="tarjeta"><span class="etiqueta-num">Fase 4</span><h4>Desarrollo de indicadores</h4><p>Fórmulas que permiten medir si se está logrando el objetivo de cada proceso.</p></div>
+      <div class="tarjeta"><span class="etiqueta-num">Fase 5</span><h4>Área de gestión por procesos</h4><p>Preparación de la unidad responsable de sostener el modelo en el tiempo.</p></div>
+      <div class="tarjeta" style="background:var(--acento-suave);border-color:var(--acento)">
+        <span class="etiqueta-num">Repositorio</span><h4>Oportunidades de mejora</h4>
+        <p>Las detectadas durante el relevamiento se concentran en un repositorio centralizado, que alimenta los ciclos de mejora posteriores.</p>
+      </div>
+    </div>
+    <p class="cita-fuente">Elaboración propia a partir de la <i>Guía integral de gestión por procesos y productividad personal</i> (s.f.).</p>
+
+    <div class="aviso">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+      <p><strong>Integración de los tres niveles.</strong> La jerarquía operativa que propone la <i>Guía integral</i> (s.f.) —proceso, actividad y tarea— permite que la gestión del tiempo personal (sección 2) y la construcción de indicadores institucionales (sección 4) operen sobre el mismo mapa: la tarea es la unidad mínima donde se gana o se pierde tiempo; el proceso es el nivel donde se mide el valor entregado al usuario.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFERENCIAS ================= -->
+<section class="refs" id="refs">
+  <div class="wrap">
+    <h2 style="font-size:27px">Referencias</h2>
+    <p style="color:var(--ink-500);font-size:14.5px;margin-top:8px">Formato APA 7.ª edición. Sangría francesa y orden alfabético por apellido del primer autor.</p>
+
+    <ul class="ref-lista">
+      <li><i>Guía integral de gestión por procesos y productividad personal</i>. (s.f.). [Documento inédito].</li>
+      <li>Hernández Palma, H. G., Pitre Redondo, R. y De la Ossa Guerra, S. (2020). Condiciones gerenciales para causar impacto en la productividad de las instituciones prestadoras de servicios de salud. <i>Pensamiento &amp; Gestión</i>, (48), 68–85.</li>
+      <li>Institute of Medicine. (2001). <i>Crossing the quality chasm: A new health system for the 21st century</i>. National Academy Press.</li>
+      <li>Saturno-Hernández, P. J. (2015). <i>Métodos y herramientas para la realización de ciclos de mejora de la calidad en servicios de salud</i>. Instituto Nacional de Salud Pública.</li>
+    </ul>
+
+    <div class="nota-ref">
+      <p style="margin-bottom:10px"><strong>Notas sobre las fuentes</strong></p>
+      <p style="margin-bottom:9px">• El artículo de <i>Pensamiento &amp; Gestión</i> tiene <strong>tres autores</strong> según el documento consultado: Hugo Gaspar Hernández Palma, Remedios Pitre Redondo y Santander de la Ossa Guerra. APA 7 exige listarlos a todos en la referencia, aunque en el texto se cite como «Hernández Palma et al. (2020)».</p>
+      <p style="margin-bottom:9px">• El <i>Institute of Medicine</i> (2001) se incluye porque la tabla 2 reproduce su esquema de dimensiones; la fuente directa consultada fue Saturno-Hernández (2015, p. 21), que lo adapta.</p>
+      <p style="margin:0">• La <i>Guía integral de gestión por procesos y productividad personal</i> no consigna autoría, editorial ni fecha, y su propia bibliografía se compone de dos videos de YouTube. Se cita como documento inédito y sin fecha por transparencia, pero <strong>su peso académico es limitado</strong> frente a las otras dos fuentes.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Documento académico · Gestión de la calidad en servicios de salud</span>
+    <span>Elaborado a partir de las tres fuentes citadas</span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+(function(){
+  // Tema
+  var btn=document.getElementById('btnTema'), lbl=document.getElementById('lblTema');
+  function aplicar(t){
+    if(t){document.documentElement.setAttribute('data-theme',t);}
+    else{document.documentElement.removeAttribute('data-theme');}
+    var oscuro = t==='dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
+    lbl.textContent = oscuro ? 'Claro' : 'Oscuro';
+  }
+  aplicar(null);
+  btn.addEventListener('click',function(){
+    var actual=document.documentElement.getAttribute('data-theme');
+    var oscuroAhora = actual==='dark' || (!actual && matchMedia('(prefers-color-scheme: dark)').matches);
+    aplicar(oscuroAhora ? 'light' : 'dark');
+  });
+
+  // Menú móvil
+  var mb=document.getElementById('menuBtn'), menu=document.getElementById('menu');
+  mb.addEventListener('click',function(){menu.classList.toggle('abierto');});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('abierto');});});
+
+  // Barra de progreso
+  var pr=document.getElementById('progreso');
+  function progreso(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    pr.style.width = h>0 ? (scrollY/h*100)+'%' : '0';
+  }
+  addEventListener('scroll',progreso,{passive:true}); progreso();
+
+  // Gráfico: animación al entrar en vista
+  var MAX=3;
+  var barras=document.querySelectorAll('.gr-barra');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        barras.forEach(function(b){
+          var pct=parseFloat(b.dataset.val)/MAX*100;
+          b.style.width=pct+'%';
+          if(pct>85) b.classList.add('val-dentro');
+        });
+        io.disconnect();
+      }
+    });
+  },{threshold:.3});
+  if(barras.length) io.observe(document.getElementById('grafico'));
+
+  // Tooltip
+  var tip=document.getElementById('tip');
+  barras.forEach(function(b){
+    b.addEventListener('mouseenter',function(){ tip.textContent=b.dataset.tip; tip.style.opacity='1'; });
+    b.addEventListener('mousemove',function(ev){
+      tip.style.left=Math.min(ev.clientX+14, innerWidth-250)+'px';
+      tip.style.top=(ev.clientY+16)+'px';
+    });
+    b.addEventListener('mouseleave',function(){ tip.style.opacity='0'; });
+  });
+
+  // Tabla alternativa
+  var bt=document.getElementById('btnTabla'), ta=document.getElementById('tablaAlt');
+  bt.addEventListener('click',function(){
+    var v=ta.classList.toggle('visible');
+    bt.setAttribute('aria-expanded',v);
+    bt.textContent = v ? 'Ocultar tabla' : 'Ver como tabla';
+  });
+})();
+</script>
+
+</body>
+</html>
