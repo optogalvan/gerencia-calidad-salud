@@ -700,31 +700,96 @@
       </div>
     </div>
 
-    <figure>
-      <svg class="esquema" viewBox="0 0 900 300" role="img" aria-label="Esqueleto de un diagrama de causa-efecto o de Ishikawa con seis grupos de causas apuntando a un problema de calidad">
-        <line x1="40" y1="150" x2="700" y2="150" stroke="var(--ink-500)" stroke-width="2.5"/>
-        <polygon points="700,142 720,150 700,158" fill="var(--ink-500)"/>
-        <rect x="724" y="122" width="166" height="56" rx="10" fill="var(--ink-900)"/>
-        <text class="txt-svg-b txt-blanco" x="807" y="146" text-anchor="middle">Problema de</text>
-        <text class="txt-svg-b txt-blanco" x="807" y="164" text-anchor="middle">calidad a analizar</text>
+    <p>La construcción del diagrama procede en cuatro pasos: anotar el problema —«definido de forma escueta y clara», e incluso cuantificado—, agrupar las causas principales en cuatro a seis categorías genéricas, y preguntarse sucesivamente «¿por qué ocurre?» para desplegar las causas de primer, segundo y hasta <i>n</i> orden. La indagación se detiene «cuando se ve que esta causa ya es medible y se entiende bien cómo puede influir en el problema analizado» (Saturno-Hernández, 2015, pp. 72–74).</p>
 
-        <g stroke="var(--serie-1)" stroke-width="2">
-          <line x1="140" y1="60" x2="200" y2="150"/><line x1="330" y1="60" x2="390" y2="150"/><line x1="520" y1="60" x2="580" y2="150"/>
+    <figure>
+      <svg class="esquema" viewBox="0 0 960 430" role="img" aria-label="Diagrama de causa-efecto del problema historia clínica no disponible en la consulta, con cuatro grupos de causas: método, material, pacientes y mantenimiento, cada uno con tres causas de primer orden">
+        <!-- espina -->
+        <line x1="30" y1="215" x2="686" y2="215" stroke="var(--ink-500)" stroke-width="2.5"/>
+        <polygon points="686,206 708,215 686,224" fill="var(--ink-500)"/>
+        <rect x="714" y="181" width="240" height="68" rx="11" fill="var(--ink-900)"/>
+        <text class="txt-svg-b txt-blanco" x="834" y="207" text-anchor="middle" style="font-size:14px">Historia clínica no</text>
+        <text class="txt-svg-b txt-blanco" x="834" y="227" text-anchor="middle" style="font-size:14px">disponible en la consulta</text>
+
+        <!-- espinas superiores -->
+        <g stroke="var(--serie-1)" stroke-width="2.4" fill="none">
+          <line x1="152" y1="72" x2="262" y2="215"/>
+          <line x1="432" y1="72" x2="542" y2="215"/>
         </g>
-        <g stroke="var(--serie-2)" stroke-width="2">
-          <line x1="140" y1="240" x2="200" y2="150"/><line x1="330" y1="240" x2="390" y2="150"/><line x1="520" y1="240" x2="580" y2="150"/>
+        <g stroke="var(--serie-1)" stroke-width="1.4" opacity=".55">
+          <line x1="174" y1="100" x2="24" y2="100"/><line x1="201" y1="136" x2="51" y2="136"/><line x1="229" y1="172" x2="79" y2="172"/>
+          <line x1="454" y1="100" x2="304" y2="100"/><line x1="481" y1="136" x2="331" y2="136"/><line x1="509" y1="172" x2="359" y2="172"/>
         </g>
-        <g class="txt-svg-b" text-anchor="middle">
-          <text x="140" y="50">Personal</text><text x="330" y="50">Procedimientos</text><text x="520" y="50">Equipamiento</text>
-          <text x="140" y="262">Insumos</text><text x="330" y="262">Organización</text><text x="520" y="262">Usuario / entorno</text>
+        <g class="txt-svg-b" text-anchor="middle" style="font-size:14px">
+          <text x="152" y="58">Método</text><text x="432" y="58">Material</text>
         </g>
-        <g class="txt-svg-s" text-anchor="middle">
-          <text x="140" y="34">causas potenciales</text><text x="330" y="34">causas potenciales</text><text x="520" y="34">causas potenciales</text>
-          <text x="140" y="280">causas potenciales</text><text x="330" y="280">causas potenciales</text><text x="520" y="280">causas potenciales</text>
+        <g class="txt-svg-s" text-anchor="end" style="font-size:11px">
+          <text x="161" y="94">Extracción no diaria</text>
+          <text x="188" y="130">Archivo por número, no cupo</text>
+          <text x="216" y="166">ID por sexo y fecha nac.</text>
+          <text x="441" y="94">Espacio de archivo insuficiente</text>
+          <text x="468" y="130">Cajones sin rotular</text>
+          <text x="496" y="166">Carpetas deterioradas</text>
         </g>
+
+        <!-- espinas inferiores -->
+        <g stroke="var(--serie-2)" stroke-width="2.4" fill="none">
+          <line x1="152" y1="358" x2="262" y2="215"/>
+          <line x1="432" y1="358" x2="542" y2="215"/>
+        </g>
+        <g stroke="var(--serie-2)" stroke-width="1.4" opacity=".55">
+          <line x1="174" y1="330" x2="24" y2="330"/><line x1="201" y1="294" x2="51" y2="294"/><line x1="229" y1="258" x2="79" y2="258"/>
+          <line x1="454" y1="330" x2="304" y2="330"/><line x1="481" y1="294" x2="331" y2="294"/><line x1="509" y1="258" x2="359" y2="258"/>
+        </g>
+        <g class="txt-svg-b" text-anchor="middle" style="font-size:14px">
+          <text x="152" y="380">Pacientes</text><text x="432" y="380">Mantenimiento</text>
+        </g>
+        <g class="txt-svg-s" text-anchor="end" style="font-size:11px">
+          <text x="169" y="324">Consultan por primera vez</text>
+          <text x="196" y="288">Atendidos en urgencias</text>
+          <text x="224" y="252">Cambios de cupo</text>
+          <text x="449" y="324">Historias sin dar de baja</text>
+          <text x="476" y="288">Movimientos no informados</text>
+          <text x="504" y="252">Extravío de hojas e historias</text>
+        </g>
+
+        <text class="txt-svg-s" x="30" y="415" style="font-size:11px">Grupos de causas (4 a 6) · causas de primer orden en las ramas · el despliegue continúa hasta que la causa sea medible</text>
       </svg>
-      <figcaption><b>Figura 4.</b> Estructura del diagrama de causa-efecto para el análisis de problemas de calidad. Los grupos de causas son ilustrativos. Elaboración propia a partir de Saturno-Hernández (2015, cap. 3).</figcaption>
+      <figcaption><b>Figura 4.</b> Diagrama de causa-efecto aplicado al problema «historia clínica no disponible en la consulta». Adaptado de la figura 3.6 de Saturno-Hernández (2015, p. 73).</figcaption>
     </figure>
+
+    <h4>Tres tipos de causa, tres vías de acción distintas</h4>
+    <p>Una vez identificadas las causas potenciales, el manual propone clasificarlas «desde un punto de vista operativo», porque cada tipo conduce a un curso de acción diferente dentro del ciclo de mejora (Saturno-Hernández, 2015, p. 74).</p>
+
+    <div class="tabla-env">
+      <table>
+        <caption><b>Tabla 3</b>Clasificación operativa de las causas y vía de acción consiguiente</caption>
+        <thead><tr><th style="width:27%">Tipo de causa</th><th style="width:41%">Qué significa</th><th style="width:32%">Vía de acción</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="celda-dim"><span class="punto" style="background:#8593a8"></span>Estructural inmodificable</span></td>
+            <td>Factores de producción del servicio —recursos físicos y humanos— sobre los que no se puede intervenir a corto plazo o que escapan a la capacidad de intervención. Limitan y condicionan la calidad.</td>
+            <td>No se interviene; conviene conocerlas y tenerlas presentes al interpretar los resultados.</td>
+          </tr>
+          <tr>
+            <td><span class="celda-dim"><span class="punto" style="background:#1baf7a"></span>Evidenciada y dimensionada</span></td>
+            <td>Causa comprobada cuya magnitud ya se conoce; funciona como requisito de calidad medido.</td>
+            <td>Diseño de intervención: se actúa directamente sobre ella.</td>
+          </tr>
+          <tr>
+            <td><span class="celda-dim"><span class="punto" style="background:#2a78d6"></span>Evidenciada no dimensionada</span></td>
+            <td>Causa comprobada, pero se desconoce cuánto contribuye al problema.</td>
+            <td>Diseño de evaluación: primero se mide su magnitud.</td>
+          </tr>
+          <tr>
+            <td><span class="celda-dim"><span class="punto" style="background:#eda100"></span>Hipotética</span></td>
+            <td>Causa plausible pero no comprobada; procede de la lluvia de ideas y aún no tiene respaldo empírico.</td>
+            <td>Diseño de estudio de causas: se investiga antes de intervenir.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cita-fuente">Nota. Adaptado de la figura 3.7 de Saturno-Hernández (2015, p. 74).</p>
 
     <div class="aviso">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -748,7 +813,7 @@
 
     <div class="tabla-env">
       <table>
-        <caption><b>Tabla 3</b>Gestión funcional frente a gestión por procesos</caption>
+        <caption><b>Tabla 4</b>Gestión funcional frente a gestión por procesos</caption>
         <thead><tr><th style="width:20%">Característica</th><th style="width:40%">Gestión funcional (tradicional)</th><th style="width:40%">Gestión por procesos (moderna)</th></tr></thead>
         <tbody>
           <tr><td><strong>Estructura</strong></td><td>Vertical y jerárquica.</td><td>Horizontal.</td></tr>
